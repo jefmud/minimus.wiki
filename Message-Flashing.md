@@ -101,7 +101,7 @@ Simple Login (simple_login.html)
 
 Personally, I like Bulma and the template inclusion of Jinja2 and a little bit of JavaScript.
 
-{% include 'flash.html' %}
+`{% include 'flash.html' %}`
 
 flash.html
 
