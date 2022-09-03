@@ -14,7 +14,11 @@ In the template you include Jina2 syntax similar to this to receive the messages
 {% endfor %}
 ```
 
-See example below!
+## Example of Usage
+
+Look for `flash("User {} is logged in".format(username), "green")`
+
+See the example below!
 
 
 ```python
