@@ -98,3 +98,32 @@ Simple Login (simple_login.html)
     <hr>
 {% endfor %}
 ```
+
+Personally, I like Bulma and the template inclusion of Jinja2 and a little bit of JavaScript.
+
+{% include 'flash.html' %}
+
+flash.html
+
+```html
+<!-- Bulma alert include -->
+{% set messages = get_flashed_messages() %}
+{% for message, alert in messages %}
+<div class="notification {{alert}}">
+    <button class="delete"></button>
+    {{ message }}
+</div>
+{% endfor %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+    const $notification = $delete.parentNode;
+
+    $delete.addEventListener('click', () => {
+      $notification.parentNode.removeChild($notification);
+    });
+  });
+});
+</script>
+```
