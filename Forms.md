@@ -48,8 +48,11 @@ def myform(environ):
 
 @app.route('/myform_data')
 def myform_data(environ):
-    args = parse_querystring(environ)
-    return f"<h1>Hello</h1><p>Thanks for for the message:\n {args}.</p>"
+    args = parse_querystring(environ) # all the arguments fetched as list
+    # or... fetch as a singleton if you prefer
+    name = parse_querydict(environ).get('name') # name fetched from environ
+    message = parse_querydict(environ).get('message') # message fetched from environ
+    return f"<h1>Form Example</h1><p>Thanks for for the message:\n {args}.</p><p>Name: {name}</p><p>Message: {message}</p>"
     
 app.run()
 ```
