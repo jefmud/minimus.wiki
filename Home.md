@@ -4,6 +4,10 @@ Welcome to the minimus wiki!
 
 Programming is taking a new turn as many projects focus on a variety of technologies, including web development, mobile development, development on iOS and Android, as well as traditional desktop applications. This list provides information on most of these platforms in the field of Web development. On mobile development, we show how the mobile design framework, which in turn was created by the mobile design teams, has changed and greatly evolved over the years. Web development as a whole is dominated by apps, whereas other projects focus on web design. Here we highlight a platform for app development, Minimus.
 
+Minimus relies heavily on other projects.  Probably it is closest in lineage to and is far inferior to **Flask** (https://github.com/pallets/flask).  It is heavily influenced by Marcel Hellkamp's project **Bottle** (https://github.com/bottlepy). It uses approaches similar to Pyramid.  And is also influenced by Ben Darnell's **Tornado**.
+
+It uses the same templating language **Jinja2** (https://github.com/pallets/jinja) and uses **MarkupSafe**.
+
 ## Minimus Installation
 
 You will want to create a virtual environment to keep your development separate from your default Python environment.  It is beyond the scope of this tutorial to talk about virtual environments, but here are the commands
