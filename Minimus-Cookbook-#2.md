@@ -3,7 +3,9 @@ by The Wandering Hobo on 2022-02-10 06:13:33.095347
 
 The goal of this lesson is to render a template in Minimus.
 
-Minimus will look (by default) for an HTML file in the directory "templates" which is at the same level as your main.py or app.py.
+# How to Render a Template
+
+Minimus will look (by default) for an HTML file in the directory "templates" which is at the same level as your `main.py` or `app.py`.  By default, minimus can render a template in the same directory as its program file-- but by convention, `templates` is a standard choice.
 
 It can be normal HTML or can be a [Jinja2 template](https://jinja.palletsprojects.com/en/3.0.x/)-- I decided to make the Minimus a little more premium, by making it import the excellent Pallets project Jinja2;  which to me is very exciting since the Jinja2 templating system, in my opinion, is the most flexible and expressive.  It supports "inclusions" as partial templates and can "extend" whole templates.  But I will cover that at a different time.
 
