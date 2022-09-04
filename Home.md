@@ -27,8 +27,12 @@ $ source env/bin/activate
 (env) $ mkdir project
 (env) $ cd project
 (env) $ git clone https://github.com/jefmud/minimus
-(env) $ pip install minimus/requirements.txt
+(env) $ cd minimus
+(env) $ pip install requirements.txt
+(env) $ cd ..
 ```
+
+Now, you are all set up for getting going with Minimus!
 
 Getting started:
 
