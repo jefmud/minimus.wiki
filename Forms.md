@@ -61,6 +61,15 @@ app.run()
 
 The POST example differs a little from the GET example.
 
+In this case, we are going to get **all the fields at once** into a `field` dictionary.  Then we can use that or we can pick out the data one by one as individual variables.
+
+### parse_formvars(environ)
+
+This routine takes `environ` as input and returns a MultiDict structure with can be treated as a normal Python dictionary.  It will support multiple fields as a list.
+
+
+## POST example code
+
 ```python
 from minimus import Minimus, parse_formvars, redirect, parse_querystring
 
