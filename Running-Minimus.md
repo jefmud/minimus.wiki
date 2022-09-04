@@ -11,7 +11,7 @@ app = Minimus(__name__)
 app.run()
 ```
 
-The program will start up
+The program will start up and print to the console this...
 
 ```
  $ python app.py
