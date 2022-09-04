@@ -26,7 +26,7 @@ $ source env/bin/activate
 (env) $ cd project
 (env) $ git clone https://github.com/jefmud/minimus
 (env) $ cd minimus
-(env) $ pip install requirements.txt
+(env) $ pip install -r requirements.txt
 (env) $ cd ..
 ```
 
