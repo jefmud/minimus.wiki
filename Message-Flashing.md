@@ -1,10 +1,11 @@
-Message Flashing
+# Introduction to Message Flashing
 
 0.0.9 releases support for message flashing.  Message flashing is an easy way to inform your user of a state change or notification.
 
-Use `minimus.flash(message, alert_str)`, and the user will be alerted at the next template call with `get_flashed_messages()` returning a list of messages and alerts.
+## Theory
+Use `minimus.flash(message, alert_str)`, and the user will be alerted at the **next template call** with `get_flashed_messages()` returning a list of messages and alerts.
 
-In the template you include Jina2 syntax similar to this to receive the messages.
+In the template, you include Jina2 syntax similar to this to receive the messages.
 
 ```html
 {% set messages = get_flashed_messages() %}
