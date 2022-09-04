@@ -8,11 +8,26 @@ Programming is taking a new turn as many projects focus on a variety of technolo
 
 ## Installation
 
+You will want to create a virtual environment to keep your development separate from your default Python environment.  It is beyond the scope of this tutorial to talk about virtual environments, but here are the commands
+
+### Unix/Linux commands
+
+You can tell when you have your environment set up when you see `(env)` immediately preceding your shell prompt.
 ```
-$ mkdir project
-$ cd project
-$ git clone https://github.com/jefmud/minimus
-$ pip install minimus/requirements.txt
+$ mkdir mini-projects
+$ cd mini-projects
+$ virtualenv --python=/usr/bin/python3 env
+$ source env/bin/activate
+(env) $
+```
+
+### Setting up Minimus
+
+```
+(env) $ mkdir project
+(env) $ cd project
+(env) $ git clone https://github.com/jefmud/minimus
+(env) $ pip install minimus/requirements.txt
 ```
 
 Getting started:
