@@ -1,0 +1,62 @@
+All form interaction is (like all web apps is through the request/response cycle.
+
+The form can be GET or POST.  Normally GET is used for forms that are requesting data to be read and is carried in the URL.  POST is used for forms that require the data be secured or are performing a WRITE operation.
+
+# GET example
+
+There are two routines for handling the data.  One is `parse_querystring(environ)` the other is `parse_querydict(environ)`
+
+### parse_querystring(environ)
+Parses a query string into a list like `[(name, value)]`. Then it caches this value in case parse_querystring is called again for the same request.
+    
+You can pass the result to `dict()`, but be aware that keys that appear multiple times will be lost (only the last value will be preserved).
+
+### parse_querydict(environ)
+
+Parses a query string into a python dictionary like `{name: value}`. If multiple values are given for a key, the values are returned as a list like `[value1, value2, ...]`.
+
+
+# POST example
+
+
+```python
+from minimus import Minimus, parse_formvars, redirect, parse_querystring
+
+app = Minimus(__name__)
+
+simple_form = """
+<h1>My Form</h1>
+<form method="post">
+  Name<br />
+  <input name="name" type="text"><br />
+  
+  Enter your message<br />
+  <textarea name="message"></textarea><br />
+  
+  <input type="submit">
+</form>
+"""
+
+@app.route('/')
+def index(environ):
+  return """<h1>Index</h1>
+  <a href="/form">Send a Message</a><br>
+  """
+@app.route('/hello')
+def hello(environ):
+    args = parse_querystring(environ)
+    return f"<h1>Hello</h1><p>Thanks for for the message:\n {args}.</p>"
+    
+@app.route('/form', methods=['GET', 'POST'])
+def myform(environ):
+    if environ.get('REQUEST_METHOD') == 'POST':
+        fields = parse_formvars(environ)
+        name = fields.get('name')
+        message = fields.get('message')
+        print(f"{name} said {message}")
+        return redirect(f'/hello?name={name}&message={message}')
+        
+    return simple_form
+    
+app.run(host='0.0.0.0', port=5000)
+```
