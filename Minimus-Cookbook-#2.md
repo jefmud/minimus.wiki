@@ -16,7 +16,7 @@ $ nano hello.html
 ```
 
 **hello.html**
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -32,9 +32,9 @@ Now we are going to go up in the directory structure to our main app.py
 ```
 $ cd ..
 $ nano app.py
-
 ```
-app.py
+
+### app.py
 
 ```python
 from minimus import Minimus, render_template
