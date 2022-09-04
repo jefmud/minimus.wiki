@@ -36,7 +36,7 @@ $ nano app.py
 ```
 app.py
 
-```
+```python
 from minimus import Minimus, render_template
 
 app = Minimus(__name__)
@@ -96,7 +96,7 @@ $ nano app.py
 
 **app.py**
 
-```
+```python
 from minimus import Minimus, render_template
 app = Minimus(__name__)
 
