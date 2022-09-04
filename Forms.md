@@ -15,9 +15,48 @@ You can pass the result to `dict()`, but be aware that keys that appear multiple
 
 Parses a query string into a python dictionary like `{name: value}`. If multiple values are given for a key, the values are returned as a list like `[value1, value2, ...]`.
 
+## GET example code
+
+```python
+# minimus form GET example
+from minimus import Minimus, redirect, parse_querystring
+
+app = Minimus(__name__)
+
+simple_form = """
+<h1>My Form</h1>
+<form method="get" action="/myform_data">
+  Name<br />
+  <input name="name" type="text"><br />
+  
+  Enter your message<br />
+  <textarea name="message"></textarea><br />
+  
+  <input type="submit">
+</form>
+"""
+
+@app.route('/')
+def index(environ):
+  return """<h1>Index</h1>
+  <a href="/myform">Send a Message</a><br>
+  """
+    
+@app.route('/myform')
+def myform(environ):
+    return simple_form
+
+@app.route('/myform_data')
+def myform_data(environ):
+    args = parse_querystring(environ)
+    return f"<h1>Hello</h1><p>Thanks for for the message:\n {args}.</p>"
+    
+app.run()
+```
 
 # POST example
 
+The POST example differs a little from the GET example.
 
 ```python
 from minimus import Minimus, parse_formvars, redirect, parse_querystring
