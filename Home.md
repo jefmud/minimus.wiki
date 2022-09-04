@@ -34,18 +34,31 @@ $ source env/bin/activate
 
 Now, you are all set up for getting going with Minimus!
 
-Getting started:
+## Manual install of Minimus
 
-The way to get started is to download `minimus.py` and put it in the same directory as your app.  Or you can use a module approach, and download the internal minimus directory that contains an `__init__.py` file.  Either approach will get you up and running with Minimus.
+The way to get started manually is to download `minimus.py` and put it in the **same directory as your app**.  Or you can use a module approach, and download the internal minimus directory that contains an `__init__.py` file.  Either approach will get you up and running with Minimus.
 
-```unix
-$ mkdir my-project
-$ cd my-project
-$ git clone https://github.com/jefmud/minimus
-$ cp minimus/minimus.py .
-$ touch app.py
-$ ls
-app.py  minimus.py
+### Get Minimus from git clone
+
 ```
+$ git clone https://github.com/jefmud/minimus
+$ cp minimus/minimus.py your-project-dir
+$ pip install Jinja2
+```
+
+### Copy Directly from GitHub 'raw'
+
+https://raw.githubusercontent.com/jefmud/minimus/main/minimus.py
+
+You will also need Jinja2
+
+https://github.com/pallets/jinja
+
+```
+$ pip install jinja2
+```
+
+This will bring in `Markup` as well.
+
 Now you are ready to start developing on app.py
 
