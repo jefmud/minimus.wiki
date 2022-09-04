@@ -52,7 +52,7 @@ app.run()
 
 Now, finally, let's run Python on our app.py
 
-```
+```bash
 $ python app.py
 ```
  
@@ -72,7 +72,7 @@ $ nano templates/hello.html
 
 **templates/hello.html**
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
