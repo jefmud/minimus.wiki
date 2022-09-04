@@ -6,6 +6,15 @@ Programming is taking a new turn as many projects focus on a variety of technolo
 
 ## Minimus
 
+## Installation
+
+```
+$ mkdir project
+$ cd project
+$ git clone https://github.com/jefmud/minimus
+$ pip install minimus/requirements.txt
+```
+
 Getting started:
 
 The way to get started is to download `minimus.py` and put it in the same directory as your app.  Or you can use a module approach, and download the internal minimus directory that contains an `__init__.py` file.  Either approach will get you up and running with Minimus.
