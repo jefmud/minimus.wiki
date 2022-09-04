@@ -11,9 +11,9 @@ It can be normal HTML or can be a [Jinja2 template](https://jinja.palletsproject
 $ mkdir templates
 $ cd templates
 $ nano hello.html
-
 ```
-hello.html
+
+**hello.html**
 ```
 <!DOCTYPE html>
 <html>
@@ -43,33 +43,32 @@ def hello(env):
     return render_template('hello.html')
 
 app.add_route('/hello', hello)
-app.run()
 
+app.run()
 ```
 
 
-Now, finally let's run Python on our app.py
+Now, finally, let's run Python on our app.py
 
 ```
 $ python app.py
-
 ```
  
 
 And of course, it renders the template!  Great stuff.
  
 
-Now... this wouldn't be so interesting except we can send information out to the template.
+Now... this wouldn't be so interesting except we can send information out to the template.  To render a variable at the template level we have to reference it.  We use this: `{{title}}` to reference the title and interestingly, Jinja2 has converted the dictionary object to a regular Python object!
+
+For example: `{{ person.name }}` to see the person's name and `{{ person.age }}` to see their age, and so on.
 
 We'll start by modifying the template:
 
 ```
 $ nano templates/hello.html
-
-
 ```
 
-templates/hello.html
+**templates/hello.html**
 
 ```
 <!DOCTYPE html>
@@ -85,14 +84,15 @@ templates/hello.html
 </html>
 ```
 
-now we are going to modify our program some--
+Now we are going to modify our program some--notice especially how we send variable name and value.  This is a bit different from Django, which sends the request, and a "context".
+
+`render_template('hello.html', title=my_title, person=my_person)`
 
 ```
 $ nano app.py
-
 ```
 
-app.py
+**app.py**
 
 ```
 from minimus import Minimus, render_template
@@ -111,7 +111,6 @@ Done with the edits!  We are going to use Python to run app.py
 
 ```
 $ python app.py
-
 ```
 
 So that renders the output and the data sent to the template.
