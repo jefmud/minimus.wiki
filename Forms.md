@@ -1,6 +1,6 @@
-All form interaction is (like all web apps is through the request/response cycle.
+All form interaction (like all web apps) is through the request/response cycle.
 
-The form can be GET or POST.  Normally GET is used for forms that are requesting data to be read and is carried in the URL.  POST is used for forms that require the data be secured or are performing a WRITE operation.
+The form can be GET or POST.  Normally GET is used for forms that are requesting data to be read and is carried in the URL.  POST is used for forms that require the data to be secured or are performing a WRITE operation.
 
 # GET example
 
