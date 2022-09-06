@@ -43,4 +43,14 @@ def hello(environ, name=None):
 
 ```
 
-Minimus by default will look for templates in the `root` folder of the project and then the `templates` folder.
+Minimus is similar to Bottle, by default it will look for templates in the `root` folder of the project and then the `templates` folder.
+
+```html
+<!doctype html>
+<title>Minimus Example</title>
+{% if name %}
+  <h1>Hello {{ name }}!</h1>
+{% else %}
+  <h1>Hello, World!</h1>
+{% endif %}
+```
