@@ -11,3 +11,35 @@ To use the Jinja Template system, you will need to FIRST include `render_templat
 ```python
 from minimus include render_template
 ```
+
+## Template Rendering
+`minimus.render_template(template_name_or_list, **context)`
+
+Render a template by name with the given context.
+
+Parameters
+template_name (str) – The name of the template to render. If a list is given, the first name to exist will be rendered.
+
+context ([Any](https://docs.python.org/3/library/typing.html#typing.Any)) – The variables to make available in the template.
+
+Return type
+
+[str](https://docs.python.org/3/library/stdtypes.html#str)
+
+The `render_template` is called normally as the last statement as a rendered Response.
+
+To render a template you can use the [render_template()](https://flask.palletsprojects.com/en/2.2.x/api/#flask.render_template) method. All you have to do is provide the name of the template and the variables you want to pass to the template engine as keyword arguments. Here’s a simple example of how to render a template:
+
+(Don't forget to include the environment variable shown here as `environ`)
+
+```python
+from minimus import render_template
+
+@app.route('/hello/')
+@app.route('/hello/<name>')
+def hello(environ, name=None):
+    return render_template('hello.html', name=name)
+
+```
+
+Minimus by default will look for templates in the `root` folder of the project and then the `templates` folder.
