@@ -13,16 +13,17 @@ from minimus include render_template
 ```
 
 ## Template Rendering
-`minimus.render_template(template_name_or_list, **context)`
+`minimus.render_template(template_name, **context)`
 
-Render a template by name with the given context.
+Render a template by name with the given context (the context can be a comma delimited keyword=value pairs)
 
-Parameters
+### Parameters
+
 template_name (str) – The name of the template to render. If a list is given, the first name to exist will be rendered.
 
 context ([Any](https://docs.python.org/3/library/typing.html#typing.Any)) – The variables to make available in the template.
 
-Return type
+### Return type
 
 [str](https://docs.python.org/3/library/stdtypes.html#str)
 
