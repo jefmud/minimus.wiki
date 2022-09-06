@@ -19,7 +19,7 @@ Render a template by name with the given context (the context can be a comma del
 
 ### Parameters
 
-template_name (str) – The name of the template to render. If a list is given, the first name to exist will be rendered.
+template_name [str](https://docs.python.org/3/library/stdtypes.html#str) – The name of the template to render.  Minimus will search first the root folder and then the template_dirs to resolve the reference.
 
 context ([Any](https://docs.python.org/3/library/typing.html#typing.Any)) – The variables to make available in the template.
 
@@ -29,7 +29,7 @@ context ([Any](https://docs.python.org/3/library/typing.html#typing.Any)) – Th
 
 The `render_template` is called normally as the last statement as a rendered Response.
 
-To render a template you can use the [render_template()](https://flask.palletsprojects.com/en/2.2.x/api/#flask.render_template) method. All you have to do is provide the name of the template and the variables you want to pass to the template engine as keyword arguments. Here’s a simple example of how to render a template:
+To render a template you can use the `render_template()` method. All you have to do is provide the name of the template and the variables you want to pass to the template engine as keyword arguments. Here’s a simple example of how to render a template:
 
 (Don't forget to include the environment variable shown here as `environ`)
 
