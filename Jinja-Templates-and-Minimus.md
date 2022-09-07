@@ -1,12 +1,47 @@
 # Introduction
 
+In Minimus, you can use HTML files or you can use the Pallets Project Jinja2 which is included as a "best of class" template rendering for Python.
+
+You can use other templates and I will cover that as a later cookbook of the project.
+
+## Using an HTML file
+
+You can simply include a fully rendered HTML file as an output.  It is simple with `render_html_file()`
+
+By default, it searches the current directory and the template directories. Extra parameters after the filename are for including extra directories to search.
+
+### example code
+
+```python
+from minimus include Minimus, render_html_file
+
+app = Minimus(__name__)
+
+@app.route('/')
+def index(env):
+    return render_html_file('basic.html')
+
+if __name__ == '__main__':
+    app.run()
+```
+
+### basic.html
+
+```html
+<h1>Basic</h1>
+<p>I am a random basic HTML file</p>
+<p>No surprises here!</p>
+```
+
+# Render a Jinja Template
+
 It is beyond the scope for us to provide an in-depth view of Jinja2 Templating.  You can read more about it here: https://jinja.palletsprojects.com/en/3.1.x/
 
 I will only present the basics of using the templating system and how it interacts with Minimus.
 
 ## Using a Template
 
-To use the Jinja Template system, you will need to FIRST include `render_template` or `render_html_file` depending on your use case.  In general, we will want to include `render_template` at the beginning of the Python file.
+To use the Jinja Template system, you will need to FIRST include `render_template`.  In general, we will want to include `render_template` at the beginning of the Python file.
 
 ```python
 from minimus include render_template
