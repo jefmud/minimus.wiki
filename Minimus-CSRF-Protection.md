@@ -1,4 +1,6 @@
-You can use various methods to work on validation of CSRF to protect against cross-site-request forgery.  These methods validate the request as being legitimate. Minimus includes rudimentary CSRF protection that is built-in.  It is modeled somewhat after Django.
+You can use various methods to work on validation of CSRF to protect against cross-site-request forgery.  These methods validate the request as being legitimate. Minimus includes rudimentary CSRF protection that is built-in.
+
+(In a future version, it will be modeled somewhat after Django. The Session object will be required, but the function CSRF token can be "called" at the template level and not be passed in the context)
 
 It uses two methods `csrf_token(session)` and `validate_csrf(session)` along with the Session to accomplish the task.
 
