@@ -1,0 +1,55 @@
+# Configuration
+
+Minimus includes a special configuration object as part of the overarching Minimus object.  It is `config`.
+
+The app object can also load the configuration from a file.
+
+```
+from minimus import Minimus
+
+app = Minimus(__name__)
+
+app.config.myname = 'Jack'
+
+@app.route('/')
+def index(env):
+    return "Hello " + app.config.name
+
+app.run()
+```
+
+That piece of code will greet Jack every time he hits the URL.
+
+## Configuration from file
+
+Minimus also allows itself to accept a configuration file.  The configuration file is a basic text file that allows line by line assignment of configuration variables.  For example.
+
+greenhouse.cfg
+
+```
+name = "Greenhouse datalogger"
+bay1_min_temp = 20
+bay1_max_temp = 30
+low_warning_temp = 19
+high_warning_temp = 31
+bay1_thermal_window = True
+```
+
+app.py
+
+```
+from minimus import Minimus
+
+app = Minimus(__name__)
+app.config_from_file('greenhouse.cfg')
+
+@app.route('/')
+def index(env):
+    return f"""Hello from {app.config.name}
+Minimum temperature setting {app.config.bay1_min_temp} degrees C
+Warning issued at {app.config.low_warning_temp} degrees C
+"""
+app.run()
+```
+
+
