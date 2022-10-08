@@ -24,7 +24,9 @@ That piece of code will greet Jack every time he hits the URL.
 
 ## Configuration from file
 
-Minimus also allows itself to accept a configuration file.  The configuration file is a basic text file that allows line-by-line assignment of configuration variables.  For example, in we had `app.py` and `greenhouse.cfg` in the same directory, we could load the `app.config` with the strings seen below.  Note that each of the temperatures are loaded as strings as well as the boolean.  More complex configuration is left to the programmer.
+Minimus also allows itself to accept a configuration file.  The configuration file is a VERY basic text file that allows line-by-line assignment of configuration variables.  For example, in we had `app.py` and `greenhouse.cfg` in the same directory, we could load the `app.config` with the strings seen below.  Note that each of the temperatures are loaded as strings as well as the boolean.  More complex configuration is left to the programmer.
+
+In a later edition of the product, I will add the ability to have comments in the file as well as support for int, float, and boolean types.  For now you're going to have to deal with this limitation.
 
 greenhouse.cfg
 
