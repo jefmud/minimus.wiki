@@ -41,14 +41,18 @@ app.py
 from minimus import Minimus
 
 app = Minimus(__name__)
+
 app.config_from_file('greenhouse.cfg')
 
 @app.route('/')
 def index(env):
-    return f"""Hello from {app.config.name}
-Minimum temperature setting {app.config.bay1_min_temp} degrees C
-Warning issued at {app.config.low_warning_temp} degrees C
+    return f"""<pre>
+	Hello from {app.config.name}
+	Minimum temperature setting {app.config.bay1_min_temp} degrees C
+	Warning issued at {app.config.low_warning_temp} degrees C
+	</pre>
 """
+
 app.run()
 ```
 
