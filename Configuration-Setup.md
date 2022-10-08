@@ -28,6 +28,8 @@ Minimus also allows itself to accept a configuration file.  The configuration fi
 
 In a later edition of the product, I will add the ability to have comments in the file as well as support for int, float, and boolean types.  For now you're going to have to deal with this limitation.
 
+### Configuration from file example
+
 greenhouse.cfg
 
 ```
