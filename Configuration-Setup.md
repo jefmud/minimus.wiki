@@ -24,7 +24,7 @@ That piece of code will greet Jack every time he hits the URL.
 
 ## Configuration from file
 
-Minimus also allows itself to accept a configuration file.  The configuration file is a basic text file that allows line by line assignment of configuration variables.  For example.
+Minimus also allows itself to accept a configuration file.  The configuration file is a basic text file that allows line-by-line assignment of configuration variables.  For example, in we had `app.py` and `greenhouse.cfg` in the same directory, we could load the `app.config` with the strings seen below.  Note that each of the temperatures are loaded as strings as well as the boolean.  More complex configuration is left to the programmer.
 
 greenhouse.cfg
 
