@@ -4,6 +4,12 @@ Minimus includes a special configuration object as part of the overarching Minim
 
 The app object can also load the configuration from a file.
 
+## Limitation
+
+The minimus `app.config_from_file(<filename>)` **can only load one line strings.**  Conversion to other types or more complex configuration is left to the programmer.
+
+## Basic usage example
+
 ```
 from minimus import Minimus
 
