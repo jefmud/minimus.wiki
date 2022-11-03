@@ -41,9 +41,9 @@ simple route addition to Mimimus application object
 
 **handler** (function) - a callback function that handles the route.  By default, the callback's first parameter is an environment variable.  The callback can also have OTHER parameters that match the variables.
 
-**methods** (list) - HTTP Methods supported, by default it supports `["GET"]` but can be `["POST", "GET", "PUT", "DELETE", "HEAD", "OPTIONS", "PATCH"]`
+**methods** (list) - the optional HTTP Methods supported, by default it supports `["GET"]` but can be `["POST", "GET", "PUT", "DELETE", "HEAD", "OPTIONS", "PATCH"]`
 
-**route_name** (string) - the name of the route used by the `app.url_for(name)` routing
+**route_name** (string) - the optional name of the route used by the `app.url_for(name)` routing.  If this is omitted, the route takes on the name of its base path.  The `route_name` is handy for renaming the path and is also used in the `url_for( string )` which we will visit a little later.
 
 ## Route decorator
 
