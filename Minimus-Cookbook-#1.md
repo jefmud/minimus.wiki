@@ -1,4 +1,6 @@
-Next, we need to add a Python "method" or function to display something on a route. 
+# Routing
+
+Next, we need to add a Python "method" or function to display something on a route. Minimus supports route decorators similar to Bottle and Flask. But even more at its core, the Minimus app object supports `Minimus.add_route( ... )`
 
 ### app.add_route( ... )
 
@@ -26,3 +28,35 @@ We will get a "404" error on the root, but if we use the http://localhost:5000/h
 We get the following output on the browser--
 
 Minimus says hello.
+
+## Routing parameters
+
+`add_route(self, route, handler, methods=None, route_name=None)`
+
+
+simple route addition to Mimimus application object
+
+
+**route** (string) - supports simple static routes (must begin with a slash) as well as named variables. It also supports a special PATH catchment variable e.g. "/blog/<mypath:path>".
+
+**handler** (function) - a callback function that handles the route.  By default, the callback's first parameter is an environment variable.  The callback can also have OTHER parameters that match the variables.
+
+**methods** (list) - HTTP Methods supported, by default it supports `["GET"]` but can be `["POST", "GET", "PUT", "DELETE", "HEAD", "OPTIONS", "PATCH"]`
+
+**route_name** (string) - the name of the route used by the `app.url_for(name)` routing
+
+## Route decorator
+
+Minimus also supports a route decorator style, similar to Bottle or Flask.  Someone who is new to the framework, but a Flask veteran will recognize that the decorator's behavior is very similar.
+
+```
+from minimus import Minimus
+app = Minimus(__name__)
+
+@app.route('/hello')
+def hello(environ):
+    return "Minimus says hello."
+
+if __name__ == '__main__':
+    app.run()
+```
