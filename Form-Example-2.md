@@ -1,4 +1,8 @@
-Here's some sample code for using Python Flask to create a web application that includes a form route and processing:
+# Form Example
+
+Here's some sample code for using Python Minimus to create a web application that includes a form route and processing.  You will notice this framework uses a pattern that is similar to **Bottle** and **Flask** which inspired me to write this framework.
+
+Each route MUST include an "environment" parameter `env` which carries the entirety of the WSGI request.
 
 ```
 # formroutes.py
@@ -10,11 +14,13 @@ app = Minimus(__name__)
 
 @app.route("/")
 def index(env):
+    # note the env parameter carries the environment's request dictionary
     return render_template("index.html")
 
 @app.route("/form", methods=["GET", "POST"])
 def form(env):
-    if request.method == "POST":
+    # note the env parameter carries the environment's request dictionary
+    if env.get('REQUEST_METHOD') == "POST":
         # get the named fields from our form
         fields = parse_formvars(env)
         name = fields.get('name')
@@ -34,6 +40,8 @@ if __name__ == "__main__":
     app.run()
 ```
 
+# Explanation
+
 Here's how this works:
 
 The Minimus class creates a new instance of the web application object. In this case, __name__ refers to the current module (formroutes contained by formroutes.py), so we assign formroutes as the application name. This means that any URL routing requests will go through this instance of Minimus.
@@ -41,3 +49,32 @@ We define two different web routes. The first one, at /, renders the index.html 
 
 After processing the submitted data, we redirect the user to /thankyou. The redirect function takes a string argument representing the endpoint to navigate to, and adds appropriate HTTP headers to ensure that the browser loads the correct HTML file.
 Finally, we run the web application using the app.run() function.
+
+For completeness, here is the form that is used by the program.  It is stored in the `templates` sub-directory in the file `form.html`
+
+## form.html
+
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Add your head content here -->
+  </head>
+  <body>
+    <!-- The form goes here -->
+    <h1>Contact Us</h1>
+    <p>Send us a message!</p>
+    <form action="/form" method="post">
+      Name: <input type="text" id="name" required>
+
+      Email: <input type="email" id="email" required>
+
+      Message: <textarea id="message" rows="4" cols="50"></textarea>
+
+
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>
+```
+
