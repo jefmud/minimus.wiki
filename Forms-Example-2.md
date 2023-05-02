@@ -81,3 +81,18 @@ For completeness, here is the form that is used by the program.  It is stored in
 </html>
 ```
 
+# thankyou.html
+
+```<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Add your head content here -->
+  </head>
+  <body>
+    <h1>Thanks!</h1>
+    <p>Thank you for sending data.</p>
+		<p><a href="/form">Click here for the form</a></p>
+	</body>	
+</html>
+```
+
