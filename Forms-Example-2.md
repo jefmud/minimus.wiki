@@ -6,10 +6,10 @@ Each route MUST include an "environment" parameter `env` which carries the entir
 
 ```
 # formroutes.py
-# an example application of form processing
+# An example application of form processing
 
-# the basic imports
-from minimus import Minimus, request, render_template, redirect, url_for
+# The basic imports
+from minimus import Minimus, render_template, redirect, url_for, parse_formvars
 app = Minimus(__name__)
 
 @app.route("/")
