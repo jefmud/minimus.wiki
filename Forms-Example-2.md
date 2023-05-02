@@ -53,7 +53,7 @@ We define two different web routes. The first one, at /, renders the index.html 
 After processing the submitted data, we redirect the user to /thankyou. The redirect function takes a string argument representing the endpoint to navigate to, and adds appropriate HTTP headers to ensure that the browser loads the correct HTML file.
 Finally, we run the web application using the app.run() function.
 
-For completeness, here is the form that is used by the program.  It is stored in the `templates` sub-directory in the file `form.html`
+For completeness, here is the HTML files that are used by the program.  These are stored in the `templates` sub-directory in the files `form.html`, `index.html`, and `thankyou.html`.
 
 ## form.html
 
