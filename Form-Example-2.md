@@ -2,7 +2,7 @@
 
 Here's some sample code for using Python Minimus to create a web application that includes a form route and processing.  You will notice this framework uses a pattern that is similar to **Bottle** and **Flask** which inspired me to write this framework.
 
-Each route MUST include an "environment" parameter `env` which carries the entirety of the WSGI request.
+Each route MUST include an "environment" parameter `env` which carries the entirety of the WSGI request, parsed into key/value pairs of a dictionary.
 
 ```
 # formroutes.py
@@ -27,6 +27,8 @@ def form(env):
         email = fields.get('email')
         message = fields.get('message')
         # Do something with the submitted data (e.g. save it to a database, send an email, etc.)
+        # ...
+        # redirect the the thankyou.html
         return redirect(url_for("thankyou"))
     else:
         return render_template("form.html")
