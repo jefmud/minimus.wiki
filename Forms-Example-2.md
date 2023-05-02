@@ -38,8 +38,9 @@ def thankyou(env):
     return render_template("thankyou.html")
 
 if __name__ == "__main__":
-    # if we execute the program, we can run it.
-    app.run()
+    # If we execute the program,
+    # Some remote environments will require the parameter host='0.0.0.0'
+    app.run(host='0.0.0.0')
 ```
 
 # Explanation
@@ -67,11 +68,11 @@ For completeness, here is the form that is used by the program.  It is stored in
     <h1>Contact Us</h1>
     <p>Send us a message!</p>
     <form action="/form" method="post">
-      Name: <input type="text" id="name" required>
+      Name:<br><input type="text" id="name" required><br>
 
-      Email: <input type="email" id="email" required>
+      Email:<br><input type="email" id="email" required><br>
 
-      Message: <textarea id="message" rows="4" cols="50"></textarea>
+      Message:<br><textarea id="message" rows="4" cols="50"></textarea><br>
 
 
       <button type="submit">Submit</button>
