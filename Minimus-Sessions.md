@@ -56,7 +56,7 @@ def some_func():
      session.save()
 ```
 
-You can also write the session so it is available to any view function by including it in the special `before_request` hook.  You have the power to decide this. **NOTE:** you MUST include parenthesis after the hooks `@app.before_request()` and ``@app.after_request()`
+You can also write the session so it is available to any view function by including it in the special `before_request` hook.  You have the power to decide this. **NOTE:** you MUST include parenthesis after the hooks `@app.before_request()` and `@app.after_request()`
 
 ```python
 app = Minimus(__name__)
