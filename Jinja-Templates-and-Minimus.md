@@ -91,4 +91,4 @@ Minimus is similar to Flask and Bottle, by default it will look for templates (u
 
 ## Advanced Templating in Jinja
 
-Template inheritance is supported with the directive `extends 'layout.html'` found as the first line in the template.  However... the global variable `g` can only be found in the top level of the template.
+Template inheritance is supported with the directive `{% extends 'layout.html' %}` found as the first line in the template.  However... the global variable `g` can only be found in the top level of the template.
