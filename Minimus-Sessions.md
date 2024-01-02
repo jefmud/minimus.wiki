@@ -31,7 +31,7 @@ from minimus import Minimus, Session
 
 app = Minimus(__name__)
 session = Session(app, sessions_dir='./sessions', cookie_name='msession', mode='memory', days=2)
-``
+```
 
 
 ### Example usage
@@ -44,7 +44,7 @@ session = Session(app)
 
 Then in each view function, include the code.  This one "connects" the session and then writes the 'user' as 'Jimi Hendrix' and then writes his age to be 27 years old.
 
-```
+```python
 @app.route('/some-route')
 def some_func():
      session.connect()
@@ -58,7 +58,7 @@ def some_func():
 
 You can also write the session so it is available to any view function by including it in the special `before_request` hook.  You have the power to decide this.
 
-```
+```python
 app = Minimus(__name__)
 session = Session(app)
 
