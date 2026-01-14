@@ -8,6 +8,8 @@ Minimus relies heavily on other projects.  Probably it is closest in lineage to 
 
 It uses the same templating language **Jinja2** (https://github.com/pallets/jinja) and uses **MarkupSafe**.
 
+It is powering Empress which is a CMS/Blogging engine developed for another project.  Disclaimer-- it is a low traffic site run on the Twisted web project [Twisted.web](https://github.com/twisted/twisted)
+
 ## Minimus Installation
 
 You will want to create a virtual environment to keep your development separate from your default Python environment.  It is beyond the scope of this tutorial to talk about virtual environments, but here are the commands
